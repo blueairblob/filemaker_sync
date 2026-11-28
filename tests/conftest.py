@@ -33,6 +33,7 @@ BOOTSTRAP_SQL = REPO_ROOT / "supabase" / "schema" / "bootstrap_rat_schema.sql"
 DATA_FIX_SQL = REPO_ROOT / "supabase" / "schema" / "add_data_fix_tables.sql"
 MODEL_CHECK_SQL = REPO_ROOT / "supabase" / "schema" / "add_model_check_tables.sql"
 VOLUNTEER_SQL = REPO_ROOT / "supabase" / "schema" / "add_volunteer_tables.sql"
+AGENT_KEYS_SQL = REPO_ROOT / "supabase" / "schema" / "add_agent_key_functions.sql"
 
 PG_IMAGE = "postgres:17"   # live oci: server_version_num 170006
 PG_PORT = 55432
@@ -97,7 +98,7 @@ def pg():
                 time.sleep(1)
 
         for path in (STUBS_SQL, BOOTSTRAP_SQL, DATA_FIX_SQL, MODEL_CHECK_SQL,
-                     VOLUNTEER_SQL):
+                     VOLUNTEER_SQL, AGENT_KEYS_SQL):
             apply_sql_file(path)
 
         conn = _connect()
