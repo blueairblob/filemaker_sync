@@ -29,6 +29,17 @@ def _sha(key):
     return hashlib.sha256(key.strip().lower().encode()).hexdigest()
 
 
+def test_shared_hash_vector(pg):
+    # Same pair is asserted in picaloco_web lib/agentAuth.test.ts (hashAgentKey).
+    key = "  123E4567-E89B-12D3-A456-426614174000 "
+    want = "986c0dc956dc822b5d8f698661b9eb1ef880786ff9043c16744d2a420e99e9bb"
+    with pg.cursor() as cur:
+        cur.execute("select encode(sha256(convert_to(lower(btrim(%s)),'UTF8')),'hex')", (key,))
+        assert cur.fetchone()[0] == want
+    assert _sha(key) == want
+    pg.rollback()
+
+
 def _row_by_hash(pg, key):
     with pg.cursor() as cur:
         cur.execute("select id, key, key_hash, label, issued_by, revoked, revoked_at "
